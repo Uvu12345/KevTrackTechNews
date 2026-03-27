@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Profi weboldal a mesterséges intelligenciáról, a legújabb technológiákról és az élő AI/tech hírekről.">
+  <title>AI Frontier Atlas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="page-backdrop" aria-hidden="true">
+    <div class="aurora aurora-one"></div>
+    <div class="aurora aurora-two"></div>
+    <div class="grid-glow"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-shell">
+      <a class="brand" href="#top">
+        <span class="brand-mark">A</span>
+        <span class="brand-text">
+          <strong>AI Frontier Atlas</strong>
+          <small>élő technológiai figyelő</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Fő navigáció">
+        <a href="#mi-az-ai">AI alapok</a>
+        <a href="#technologiak">Technológiák</a>
+        <a href="#felhasznalas">Hatásterületek</a>
+        <a href="#frissitesek">Frissítések</a>
+      </nav>
+
+      <button id="refreshButton" class="outline-button" type="button">Frissítés most</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow-row">
+            <span class="eyebrow">2026 technology pulse</span>
+            <span class="status-pill" id="syncPill">Várakozás az első szinkronra</span>
+          </div>
+
+          <h1>Mesterséges intelligencia, új technológiák és élő frissítések egy helyen.</h1>
+          <p class="hero-lead">
+            Ez az oldal egy professzionális, magazin stílusú bemutató az AI jelenlegi korszakáról:
+            mit tud ma a mesterséges intelligencia, mely technológiák formálják a következő éveket,
+            és milyen hírek mozgatják éppen a szektort.
+          </p>
+
+          <div class="hero-actions">
+            <a class="solid-button" href="#frissitesek">Nézd az élő feedet</a>
+            <a class="text-link" href="#technologiak">Felfedezem a trendeket</a>
+          </div>
+
+          <div class="stat-grid">
+            <article class="stat-card">
+              <span class="stat-label">Friss hírek</span>
+              <strong class="stat-value" id="statStories">--</strong>
+              <span class="stat-note">AI- és tech-headline-ok</span>
+            </article>
+            <article class="stat-card">
+              <span class="stat-label">Aktív projektek</span>
+              <strong class="stat-value" id="statRepos">--</strong>
+              <span class="stat-note">Nyílt forráskódú AI repók</span>
+            </article>
+            <article class="stat-card">
+              <span class="stat-label">Mai mozgás</span>
+              <strong class="stat-value" id="statToday">--</strong>
+              <span class="stat-note">24 órán belül frissített elemek</span>
+            </article>
+            <article class="stat-card">
+              <span class="stat-label">Utolsó szinkron</span>
+              <strong class="stat-value" id="statSync">--</strong>
+              <span class="stat-note">Automatikus újratöltés 15 percenként</span>
+            </article>
+          </div>
+        </div>
+
+        <aside class="hero-aside">
+          <article class="signal-card signal-card-primary">
+            <span class="panel-kicker">Why it matters</span>
+            <h2>Az AI már nem különálló eszköz, hanem egy teljes technológiai réteg.</h2>
+            <p>
+              A jelenlegi hullám középső motorjai a multimodális modellek, az agentic workflow-k,
+              az edge inference, a robotika, az új AI chipek és a digitális ikrek. Egyre több
+              iparág nem csak használja, hanem a működési logikáját is ezek köré szervezi.
+            </p>
+          </article>
+
+          <article class="signal-card">
+            <span class="panel-kicker">Live status</span>
+            <div class="signal-list">
+              <div>
+                <span>Források</span>
+                <strong>Hacker News + GitHub</strong>
+              </div>
+              <div>
+                <span>Frissítési ciklus</span>
+                <strong>15 perc</strong>
+              </div>
+              <div>
+                <span>Offline állapot</span>
+                <strong id="cacheLabel">Cache aktív</strong>
+              </div>
+            </div>
+          </article>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="mi-az-ai">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <span class="section-kicker">AI foundations</span>
+            <h2>Mit jelent ma a mesterséges intelligencia?</h2>
+          </div>
+          <p>
+            A modern AI már nem csak egyetlen modell vagy chatbot. Olyan teljes rendszer,
+            amely adatokat értelmez, mintákat ismer fel, szöveget, képet és hangot generál,
+            döntéseket támogat, és bizonyos esetekben önálló feladatláncokat is végrehajt.
+          </p>
+        </div>
+
+        <div class="knowledge-grid">
+          <article class="knowledge-card">
+            <span class="card-index">01</span>
+            <h3>Foundation modellek</h3>
+            <p>A nagy nyelvi és multimodális modellek általános képességbázist adnak: értik a szöveget, képet, kódot és a hosszú kontextust.</p>
+          </article>
+          <article class="knowledge-card">
+            <span class="card-index">02</span>
+            <h3>Agentic rendszerek</h3>
+            <p>Az új generáció már nem csak válaszol, hanem tervez, eszközöket hív, memóriát kezel és több lépéses folyamatokat hajt végre.</p>
+          </article>
+          <article class="knowledge-card">
+            <span class="card-index">03</span>
+            <h3>Valós idejű integráció</h3>
+            <p>Az AI egyre közelebb kerül a gyakorlatias rendszerekhez: szenzorokhoz, robotokhoz, gyártósorokhoz és szolgáltatásokhoz.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="technologiak">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <span class="section-kicker">Frontier map</span>
+            <h2>A legfontosabb technológiai hullámok most</h2>
+          </div>
+          <p>Ezek azok a területek, ahol ma a legnagyobb tempóban történik fejlesztés, befektetés és terméképítés.</p>
+        </div>
+
+        <div class="radar-grid">
+          <article class="radar-card">
+            <span class="tag now">Most skálázódik</span>
+            <h3>Multimodális AI</h3>
+            <p>Szöveg, kép, hang, videó és kód egy közös rendszerben, egyre természetesebb interfészekkel.</p>
+          </article>
+          <article class="radar-card">
+            <span class="tag now">Most skálázódik</span>
+            <h3>AI ágensek</h3>
+            <p>Olyan rendszerek, amelyek eszközöket használnak, munkafolyamatokat követnek és részfeladatokat önállóan végeznek.</p>
+          </article>
+          <article class="radar-card">
+            <span class="tag near">Gyorsuló</span>
+            <h3>Edge AI</h3>
+            <p>Helyben futtatható modellek telefonon, laptopon, járműben vagy ipari eszközökön, alacsonyabb késleltetéssel.</p>
+          </article>
+          <article class="radar-card">
+            <span class="tag near">Gyorsuló</span>
+            <h3>Robotika + autonómia</h3>
+            <p>Vizuális érzékelés, tervezés és valós idejű vezérlés együtt dolgozik fizikai környezetben.</p>
+          </article>
+          <article class="radar-card">
+            <span class="tag next">Kritikus alap</span>
+            <h3>AI chipek és compute</h3>
+            <p>GPU-k, NPU-k és specializált gyorsítók hajtják az új modelleket, miközben a teljesítmény per watt egyre fontosabb.</p>
+          </article>
+          <article class="radar-card">
+            <span class="tag next">Emelkedő téma</span>
+            <h3>Spatial computing</h3>
+            <p>Térbeli interfészek, digitális ikrek és kiterjesztett munkaterületek új vizuális élményeket teremtenek.</p>
+          </article>
+          <article class="radar-card">
+            <span class="tag watch">Figyelendő</span>
+            <h3>Bio + AI discovery</h3>
+            <p>Modellek segítik új molekulák, anyagok és orvosi mintázatok felfedezését, gyorsítva a kutatást.</p>
+          </article>
+          <article class="radar-card">
+            <span class="tag watch">Figyelendő</span>
+            <h3>Quantum-classical pipeline-ok</h3>
+            <p>A kvantum- és hagyományos számítás hibrid útjai különösen optimalizálásban és kutatási modellekben izgalmasak.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section architecture-section">
+      <div class="container architecture-grid">
+        <div class="architecture-copy">
+          <span class="section-kicker">System view</span>
+          <h2>Hogyan áll össze egy mai AI platform?</h2>
+          <p>A valódi érték ma egyre ritkábban egyetlen modellből jön. A vezető rendszerek több réteget kapcsolnak össze, a hardvertől kezdve az alkalmazási logikáig.</p>
+        </div>
+
+        <div class="stack-diagram">
+          <article class="stack-layer">
+            <span>05</span>
+            <div>
+              <h3>Interfészek és robotika</h3>
+              <p>Chat, hang, kép, dashboard, API, szenzor és fizikai aktuátor.</p>
+            </div>
+          </article>
+          <article class="stack-layer">
+            <span>04</span>
+            <div>
+              <h3>Ágensek és workflow</h3>
+              <p>Tervezés, eszközhívás, memóriakezelés, biztonsági szabályok, feladatvégrehajtás.</p>
+            </div>
+          </article>
+          <article class="stack-layer">
+            <span>03</span>
+            <div>
+              <h3>Modellek</h3>
+              <p>Nyelvi, vizuális, audio- és kódmodellek, finomhangolással vagy API-n keresztül.</p>
+            </div>
+          </article>
+          <article class="stack-layer">
+            <span>02</span>
+            <div>
+              <h3>Adat és kontextus</h3>
+              <p>Dokumentumok, vektorkeresés, strukturált adat, naplók és vállalati tudástárak.</p>
+            </div>
+          </article>
+          <article class="stack-layer">
+            <span>01</span>
+            <div>
+              <h3>Compute és infra</h3>
+              <p>GPU, NPU, tárolás, adatfolyamok, edge node-ok és felhőalapú orkesztráció.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="felhasznalas">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <span class="section-kicker">Impact zones</span>
+            <h2>Ahol a legnagyobb a gyakorlati hatás</h2>
+          </div>
+          <p>A mesterséges intelligencia ma már nem kísérleti extra. Egyre több iparágban közvetlenül alakítja át a termékeket, folyamatokat és üzleti modelleket.</p>
+        </div>
+
+        <div class="impact-grid">
+          <article class="impact-card">
+            <h3>Egészségügy</h3>
+            <p>Korai jelzések, képdiagnosztika, adminisztratív támogatás és kutatási gyorsítás.</p>
+          </article>
+          <article class="impact-card">
+            <h3>Oktatás</h3>
+            <p>Személyre szabott tanulási utak, tutor rendszerek, automatikus visszajelzés és tartalomgenerálás.</p>
+          </article>
+          <article class="impact-card">
+            <h3>Ipar és gyártás</h3>
+            <p>Prediktív karbantartás, vizuális minőségellenőrzés, robotika és digitális ikrek.</p>
+          </article>
+          <article class="impact-card">
+            <h3>Pénzügy</h3>
+            <p>Elemzés, kockázatbecslés, csalásérzékelés, compliance támogatás és ügyfélkommunikáció.</p>
+          </article>
+          <article class="impact-card">
+            <h3>Kreatív munka</h3>
+            <p>Szöveg, videó, hang és design gyártása, gyors prototipizálás, ötletelés és szerkesztés.</p>
+          </article>
+          <article class="impact-card">
+            <h3>Kiberbiztonság</h3>
+            <p>Gyorsabb elemzés, viselkedésalapú észlelés, automatizált válaszok és védelmi monitoring.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section live-section" id="frissitesek">
+      <div class="container">
+        <div class="section-heading live-heading">
+          <div>
+            <span class="section-kicker">Live intelligence desk</span>
+            <h2>Folyamatosan frissülő technológiai fejlemények</h2>
+          </div>
+          <p id="syncText" aria-live="polite">Az oldal betöltéskor, majd 15 percenként megpróbálja újra lekérni a friss híreket és aktív repókat.</p>
+        </div>
+
+        <div class="live-grid">
+          <article class="live-panel live-panel-wide">
+            <div class="panel-heading">
+              <div>
+                <span class="panel-kicker">AI + tech headlines</span>
+                <h3>Friss hírek</h3>
+              </div>
+              <span class="panel-meta" id="newsMeta">Betöltés...</span>
+            </div>
+            <div class="feed-list" id="newsFeed">
+              <div class="feed-empty">A hírfolyam betöltése folyamatban van.</div>
+            </div>
+          </article>
+
+          <article class="live-panel">
+            <div class="panel-heading">
+              <div>
+                <span class="panel-kicker">Open-source watch</span>
+                <h3>Aktív AI projektek</h3>
+              </div>
+              <span class="panel-meta" id="repoMeta">Betöltés...</span>
+            </div>
+            <div class="feed-list compact-feed" id="repoFeed">
+              <div class="feed-empty">Az open-source feed betöltése folyamatban van.</div>
+            </div>
+          </article>
+
+          <article class="live-panel">
+            <div class="panel-heading">
+              <div>
+                <span class="panel-kicker">Trend radar</span>
+                <h3>Most pörgő témák</h3>
+              </div>
+              <span class="panel-meta">Automatikusan generálva</span>
+            </div>
+            <div class="chip-cloud" id="keywordCloud">
+              <span class="chip">AI</span>
+              <span class="chip">Agents</span>
+              <span class="chip">Compute</span>
+            </div>
+            <div class="insight-board" id="insightBoard">
+              <article class="insight-card">
+                <span class="insight-label">Státusz</span>
+                <strong>Várakozás adatokra</strong>
+              </article>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section timeline-section">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <span class="section-kicker">Industry trajectory</span>
+            <h2>Merre tart most a piac?</h2>
+          </div>
+          <p>Az általános irány jól látszik: a világ a statikus modellek és pilot projektek felől halad az integrált, valós idejű, üzleti és fizikai rendszerekkel dolgozó AI felé.</p>
+        </div>
+
+        <div class="timeline">
+          <article class="timeline-item">
+            <span class="timeline-step">01</span>
+            <div>
+              <h3>Chatbotokból munkatársak</h3>
+              <p>A konverzációs felületek egyre több helyen válnak valódi feladatvégrehajtó réteggé.</p>
+            </div>
+          </article>
+          <article class="timeline-item">
+            <span class="timeline-step">02</span>
+            <div>
+              <h3>Pilotból produkció</h3>
+              <p>A szervezetek már nem csak próbálkoznak, hanem governance-szal, monitoringgal és ROI szemlélettel építenek.</p>
+            </div>
+          </article>
+          <article class="timeline-item">
+            <span class="timeline-step">03</span>
+            <div>
+              <h3>Felhő mellett helyi AI</h3>
+              <p>Az on-device és edge inferencia egyre fontosabb a gyorsaság, költség és adatvédelem miatt.</p>
+            </div>
+          </article>
+          <article class="timeline-item">
+            <span class="timeline-step">04</span>
+            <div>
+              <h3>Digitálisból fizikai világ</h3>
+              <p>Robotika, szenzorok, járművek és ipari rendszerek egyre szorosabban kapcsolódnak az AI platformokhoz.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-shell">
+      <div>
+        <strong>AI Frontier Atlas</strong>
+        <p>Egy nagy, modern HTML oldal a mesterséges intelligenciáról és a legújabb technológiai mozgásokról, élő frissítési logikával.</p>
+      </div>
+      <div class="footer-meta">
+        <span>Források: Hacker News search API, GitHub repository search API</span>
+        <span>Live refresh: 15 perc</span>
+      </div>
+    </div>
+  </footer>
+
+  <noscript>
+    <div class="noscript-banner">Az élő hírfolyamokhoz engedélyezned kell a JavaScriptet.</div>
+  </noscript>
+</body>
+</html>
